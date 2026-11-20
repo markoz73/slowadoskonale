@@ -26,7 +26,7 @@ export const PAGES = [
     title: "Jak pracuję – przebieg współpracy przy redakcji i korekcie",
     description:
       "Jak wygląda współpraca przy redakcji i korekcie tekstu: od bezpłatnej próbki, przez wycenę, po oddanie poprawionego materiału.",
-    published: false,
+    published: true,
   },
   {
     slug: "qa",
@@ -39,11 +39,23 @@ export const PAGES = [
   {
     slug: "publikacje",
     label: "Publikacje",
-    title: "Publikacje, przy których pracowałam",
+    title: "Wybrane publikacje, przy których pracowałam",
     description:
       "Wybrane książki i teksty, przy których pracowałam jako redaktorka i korektorka.",
-    published: false,
+    published: true,
   },
+];
+
+// Kolejność pozycji w menu (id sekcji strony głównej lub slug podstrony).
+export const NAV_ORDER = [
+  "oferta",
+  "jak-pracuje",
+  "o-mnie",
+  "opinie",
+  "publikacje",
+  "wycena",
+  "kontakt",
+  "qa",
 ];
 
 export const publishedPages = PAGES.filter((p) => p.published);

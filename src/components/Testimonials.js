@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Star, ArrowLeft, ArrowRight } from "lucide-react";
 import { TESTIMONIALS } from "../data/testimonials";
@@ -43,8 +44,13 @@ const TestimonialCard = ({ t, i, onOpen }) => {
             className="t-expand-btn" 
             onClick={() => onOpen(t)}
           >
-            Przeczytaj całość
+            Przeczytaj całą opinię
           </button>
+        )}
+        {t.pub && (
+          <Link href={t.pub} className="t-pub-link">
+            {t.pubLabel || "Poznaj Autora i zobacz efekt współpracy"} <ArrowRight size={14} />
+          </Link>
         )}
       </div>
       <div className="t-author">
@@ -158,6 +164,11 @@ Poniżej znajdziesz wybrane opinie.
             <div className="t-modal-quote">
               „{activeReview.quote}”
             </div>
+            {activeReview.pub && (
+              <Link href={activeReview.pub} className="t-pub-link">
+                {t.pubLabel || "Poznaj Autora i zobacz efekt współpracy"} <ArrowRight size={14} />
+              </Link>
+            )}
             <div className="t-author">
               <div className="t-avatar">
                 {activeReview.name.split(" ").map((s) => s[0]).join("")}

@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { HOME_NAV, publishedPages } from "../data/site";
+import { HOME_NAV, NAV_ORDER, publishedPages } from "../data/site";
 
 const LINKS = [
   ...HOME_NAV.map((n) => ({ key: n.id, href: `/#${n.id}`, label: n.label })),
   ...publishedPages.map((p) => ({ key: p.slug, href: `/${p.slug}`, label: p.label })),
-];
+].sort((a, b) => NAV_ORDER.indexOf(a.key) - NAV_ORDER.indexOf(b.key));
 
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
