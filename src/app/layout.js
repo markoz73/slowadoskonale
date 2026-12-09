@@ -52,7 +52,7 @@ export default function RootLayout({ children }) {
         <Script
           defer
           src="https://cloud.umami.is/script.js"
-          data-website-id="773cc5e8-86cd-4b9b-9e4f-a082bacf9b06"
+          data-website-id="4876c8b3-8246-484f-a480-7a78971e84ba"
           strategy="afterInteractive"
         />
       </body>
